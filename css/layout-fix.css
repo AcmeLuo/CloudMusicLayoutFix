@@ -1,0 +1,387 @@
+/* AcmeNCMui v3.1.0 —— 网易云音乐原版高分屏/竖屏/窄屏排版修复纯 CSS 参考版（与 payload/payload.bundle.js 同步）
+ *
+ * 100% 保留网易云官方原版界面与全部原生功能，仅修复高分屏/竖屏/窄窗口下的顶栏搜索框挤压、搜索浮层溢出、底栏重叠与子页面负边距错位。
+ */
+
+[class*='RightContainer'] {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+}
+
+/* 顶栏与搜索框内部重构（严禁压扁放大镜图标） */
+[class*='HeaderRow'] {
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+}
+[class*='HeaderRow'] > .draggable:empty {
+  flex: 0 0 auto !important;
+  width: 8px !important;
+}
+[class*='HeaderRow'] > .draggable:empty:nth-child(6),
+[class*='HeaderRow'] > .draggable:empty:nth-child(8) {
+  width: 20px !important;
+}
+[class*='HeaderRow'] > [class*='listening'] {
+  flex: 0 0 auto !important;
+  width: 36px !important;
+  align-self: stretch !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+[class*='HeaderRow'] > [class*='HistoryIcon'],
+[class*='IconBar'] {
+  flex: 0 0 auto !important;
+}
+[class*='DomWarpper'] {
+  flex: 1 1 110px !important;
+  width: auto !important;
+  min-width: 92px !important;
+  max-width: 258px !important;
+  overflow: hidden !important;
+}
+[class*='SearchWrapper'] .cmd-input-wrapper,
+[class*='SearchWrapper'] [class*='searchbox'] {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+[class*='SearchWrapper'] .cmd-input-prefix {
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+[class*='SearchWrapper'] .cmd-icon-search {
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+}
+[class*='SearchWrapper'] input.cmd-input {
+  flex: 1 1 0% !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 1px 6px 1px 2px !important;
+  text-overflow: ellipsis !important;
+}
+[class*='SearchWrapper'] .cmd-input-suffix,
+[class*='SearchWrapper'] .cmd-input-clear-icon {
+  flex: 0 0 auto !important;
+  margin-right: 4px !important;
+}
+
+/* 用户区 */
+[class*='HeaderRow'] > [class^='Bar_'],
+[class*='HeaderRow'] > [class*=' Bar_'] {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: -10px !important;
+}
+
+/* 窄屏顶栏保留消息/设置/换肤入口 */
+@media (max-width: 960px) {
+  [class*='HeaderRow'] [class*='Row_'] {
+    display: none !important;
+  }
+  [class*='HeaderRow'] > [class^='Bar_'],
+  [class*='HeaderRow'] > [class*=' Bar_'] {
+    flex: 0 0 auto !important;
+    margin-right: 0 !important;
+  }
+}
+@media (max-width: 820px) {
+  #page_pc_main_nav {
+    padding: 0 10px 0 14px !important;
+  }
+  [class*='HeaderRow'] > .draggable:empty {
+    width: 4px !important;
+  }
+  [class*='HeaderRow'] > [class*='HistoryIcon'] {
+    width: 24px !important;
+  }
+  [class*='HeaderRow'] > [class*='listening'] {
+    width: 28px !important;
+  }
+  [class*='HeaderRow'] > [class^='Bar_'] > [class*='Content_'],
+  [class*='HeaderRow'] > [class*=' Bar_'] > [class*='Content_'],
+  [class*='HeaderRow'] > [class^='Bar_'] .cmd-icon-unfold,
+  [class*='HeaderRow'] > [class*=' Bar_'] .cmd-icon-unfold,
+  [class*='HeaderRow'] [class*='IconBar'] > [class*='Divider'],
+  [class*='HeaderRow'] [class*='WindowOpBarContainer'] .cmd-icon-mini {
+    display: none !important;
+  }
+  [class*='HeaderRow'] [class*='IconBar'],
+  [class*='HeaderRow'] [class*='MiniModeIconBar'],
+  [class*='HeaderRow'] [class*='WindowOpBarContainer'] {
+    display: flex !important;
+    width: auto !important;
+    gap: 6px !important;
+    align-items: center !important;
+  }
+}
+@media (max-width: 640px) {
+  [class*='HeaderRow'] [class*='MiniModeIconBar'] {
+    display: none !important;
+  }
+}
+
+/* 搜索下拉浮层（热搜榜/历史/联想）防溢出 */
+@media (max-width: 1040px) {
+  .cmd-portal-inner[data-ppi-portal='search'] {
+    left: 212px !important;
+    right: 12px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 224px) !important;
+    box-sizing: border-box !important;
+  }
+  .cmd-portal-inner[data-ppi-portal='search'] [class*='PopoverWrapper_'],
+  .cmd-portal-inner[data-ppi-portal='search'] .cmd-popover,
+  .cmd-portal-inner[data-ppi-portal='search'] .cmd-popover-content,
+  .cmd-portal-inner[data-ppi-portal='search'] [class*='SearchResults_'],
+  .cmd-portal-inner[data-ppi-portal='search'] #panel_pc_search_start,
+  .cmd-portal-inner[data-ppi-portal='search'] #panel_pc_search_suggest {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* 底部播放栏（默认模式 + 黑胶模式）与角标防重叠 */
+@media (max-width: 960px) {
+  #page_pc_mini_bar .default-bar-wrapper,
+  #page_pc_mini_bar .vinyl-page-bar-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 10px !important;
+  }
+  #page_pc_mini_bar .default-bar-wrapper > .side:first-child,
+  #page_pc_mini_bar .vinyl-page-bar-wrapper > .side:first-child {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  #page_pc_mini_bar [class*='songPlayInfo'] {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 155px !important;
+    overflow: hidden !important;
+  }
+  #page_pc_mini_bar .red-star-comment-wrapper {
+    gap: 24px !important;
+    padding-right: 10px !important;
+    width: auto !important;
+  }
+}
+
+/* 负边距子滚动容器配平 */
+@media (max-width: 820px) {
+  [class*='AppScrollContainer_'] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    overflow-x: hidden !important;
+  }
+  #page_pc_setting,
+  #page_pc_choice,
+  #search-results-tab-content,
+  #page_pc_community_event_feeds,
+  [class*='AppScrollContainer_'] [class*='StyledScrollContainer_'] {
+    margin-left: -20px !important;
+    margin-right: -20px !important;
+    padding-left: 20px !important;
+    padding-right: 16px !important;
+    width: auto !important;
+    max-width: calc(100% + 40px) !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* Tab 栏、搜索结果卡片、精选、关注动态、歌单时长列、设置页 */
+@media (max-width: 1020px) {
+  main.right-container .cmd-tabs-bar,
+  [class*='AppScrollContainer_'] .cmd-tabs-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    height: auto !important;
+    row-gap: 6px !important;
+  }
+  main.right-container .cmd-tabs-tab,
+  [class*='AppScrollContainer_'] .cmd-tabs-tab {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  #page_pc_community_event_feeds [style*='grid-template-columns'][style*='772px'] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-content: stretch !important;
+  }
+  [class*='EventCardWrapper_'],
+  [class*='EventCardWrapper_'] .high-floor,
+  [class*='EventCardWrapper_'] .top-info,
+  [class*='EventCardWrapper_'] .message-content,
+  [class*='EventCardWrapper_'] .message-title,
+  [class*='EventCardWrapper_'] [class*='PictureListWrapper_'] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  [class*='EventCardWrapper_'] .top-info button {
+    margin-left: auto !important;
+  }
+}
+@media (max-width: 920px) {
+  [class*='DoubleBlock_'] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+  }
+  [class*='TrackCardWrapper_'],
+  [class*='TrackCardWrapper_'] [class*='TapableWrapper_'],
+  [class*='TrackCardWrapper_'] [class*='MetaCardWrapper_'] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (max-width: 990px) {
+  [class*='XVirtualizeListWrapper_'] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  [class*='XVirtualizeListWrapper_'] > div[style*='width: 0px'],
+  div[style*='overflow: visible'][style*='width: 0px'] {
+    width: 100% !important;
+  }
+  [class*='ListWrapper'] {
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+  }
+  [class*='ReactVirtualized__Grid'],
+  [class*='innerScrollContainer'],
+  [class*='tr-track'] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #page_pc_voice [class*='StyledRankCard_'] .top {
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+  #page_pc_voice [class*='StyledRankCard_'] .top a {
+    white-space: nowrap !important;
+    font-size: 13px !important;
+    flex-shrink: 0 !important;
+  }
+  #page_pc_voice [class*='StyledRankCard_'] .top a.more {
+    font-size: 12px !important;
+    margin-left: auto !important;
+  }
+  #page_pc_voice [class*='StyledAudioGrid_'] .content-mini {
+    column-gap: 10px !important;
+  }
+  #page_pc_voice [class*='StyledAudioGrid_'] .play-count,
+  #page_pc_voice [class*='StyledAudioGrid_'] .play-count span {
+    white-space: nowrap !important;
+    font-size: 10px !important;
+  }
+  [class*='StyledCommon_'],
+  [class*='StyledCommon_'].common-more {
+    height: auto !important;
+    min-width: 0 !important;
+  }
+  [class*='StyledCommon_'] .info,
+  [class*='StyledCommon_'].common-more .info {
+    height: auto !important;
+    min-height: 168px !important;
+    min-width: 0 !important;
+    width: auto !important;
+    flex: 1 1 0 !important;
+    overflow: visible !important;
+  }
+  [class*='StyledCommon_'] .info .more {
+    flex-wrap: wrap !important;
+    row-gap: 6px !important;
+    column-gap: 10px !important;
+    margin: 10px 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  [class*='StyledCommon_'] .info .more > * {
+    margin-right: 0 !important;
+  }
+  [class*='StyledCommon_'] .info .more .user {
+    white-space: nowrap !important;
+    max-width: 100% !important;
+  }
+  [class*='StyledCommon_'] .info .btns {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: auto !important;
+    padding-top: 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  [class*='StyledCommon_'] .info .btns > * {
+    margin-right: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  [class*='BatchOperationHeaderWrapper_'],
+  [class*='BatchOperationHeaderWrapper_'] .btns {
+    flex-wrap: wrap !important;
+    row-gap: 8px !important;
+  }
+  [class*='tr-track'] .cmd-metacard-content {
+    overflow: hidden !important;
+  }
+  [class*='tr-track'] .cmd-metacard-extra {
+    margin-left: 4px !important;
+  }
+  [class*='tr-track'] [class*='StyledTableExtra_'] {
+    gap: 4px !important;
+  }
+}
+@media (max-width: 820px) {
+  [class*='StyledCommon_'] [class*='StyledCover_'],
+  [class*='StyledCommon_'] [class*='StyledCover_'] > img.img {
+    width: 144px !important;
+    height: 144px !important;
+  }
+  [class*='StyledCommon_'] .info,
+  [class*='StyledCommon_'].common-more .info {
+    min-height: 144px !important;
+    margin-left: 16px !important;
+  }
+  [class*='StyledCommon_'] .info .btns > button:not(.cmd-button-shape-round):not(.cmd-button-with-icon-only) {
+    width: auto !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  [class*='StyledStickyOper_'] {
+    padding: 12px 20px !important;
+  }
+}

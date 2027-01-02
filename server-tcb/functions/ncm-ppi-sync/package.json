@@ -1,0 +1,9 @@
+{
+  "name": "ncm-ppi-sync",
+  "version": "1.0.0",
+  "description": "Low-bandwidth incremental JS/CSS block sync cloud function for NcmPpiFix",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

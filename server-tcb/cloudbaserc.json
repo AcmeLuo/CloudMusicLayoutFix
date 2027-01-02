@@ -1,0 +1,23 @@
+{
+  "version": "2.0",
+  "envId": "party-master-d2ga8povf8e7566d9",
+  "$schema": "https://framework-1258016615.tcloudbaseapp.com/schema/latest.json",
+  "functionRoot": "./functions",
+  "functions": [
+    {
+      "name": "ncm-ppi-sync",
+      "timeout": 5,
+      "envVariables": {
+        "PPI_DB_COLLECTION": "ppi_code_blocks"
+      },
+      "runtime": "Nodejs18.15",
+      "memorySize": 128,
+      "handler": "index.main",
+      "installDependency": true,
+      "ignore": [
+        "history.json",
+        "*.bak"
+      ]
+    }
+  ]
+}

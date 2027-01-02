@@ -1,0 +1,25 @@
+# 运行期日志
+*.log
+
+# 编译中间产物
+bin/
+obj/
+*.pdb
+*.user
+*.tmp
+*.bak
+
+# Node / TCB 依赖与本地状态
+node_modules/
+.cloudbase/
+server-tcb/functions/*/node_modules/
+
+# 编辑器/系统
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+
+# 本地文件
+/backup/
